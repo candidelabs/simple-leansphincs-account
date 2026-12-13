@@ -1,0 +1,38 @@
+[profile.default]
+src = "contracts"
+test = "test"
+script = "script"
+out = "build/out"
+cache_path = "build/cache"
+broadcast = "build/broadcast"
+libs = ["lib"]
+remappings = [
+    "account-abstraction/=lib/account-abstraction/contracts/",
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "forge-std/=lib/forge-std/src/",
+]
+# The compiler settings are the ones the leanSPHINCS verifier is generated and gas-measured with upstream
+# (ethereum/lean-sphincs, evm/foundry.toml).
+solc = "0.8.39"
+optimizer = true
+optimizer_runs = 1000000
+via_ir = true
+evm_version = "cancun"
+# the sources of the EntryPoint (lib/) have a warning of the compiler
+ignored_warnings_from = ["lib/"]
+# the tests sign with a leanSPHINCS signer in Solidity (test/utils/LeanSphincsSigner.sol), some 100 million gas a signature
+gas_limit = "18446744073709551615"
+fs_permissions = [{ access = "read", path = "./test/fixtures" }, { access = "read-write", path = "./build/bundler" }]
+
+
+[lint]
+# Notes of the linter that are left as they are: the tests read their fixtures, and the scripts of the bundler tests
+# write their files, with the cheatcodes meant for that.
+exclude_lints = ["unsafe-cheatcode"]
+
+[fuzz]
+runs = 256
+
+[fmt]
+line_length = 140
+ignore = ["contracts/verifiers/LeanSphincs.sol"]
