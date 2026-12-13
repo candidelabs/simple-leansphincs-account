@@ -106,6 +106,11 @@ those that are deployed already are skipped. Copy `.env.example` to `.env`, fill
 
 `VERIFIER` names a verifier that is deployed already, in place of deploying the one of this build.
 
+## Acknowledgements
+
+- **[lean-sphincs](https://github.com/ethereum/lean-sphincs)**, of the Ethereum Foundation: the leanSPHINCS scheme and its Solidity verifier.
+- **[account-abstraction](https://github.com/eth-infinitism/account-abstraction)**, of eth-infinitism: `SimpleAccount` and its factory, which these contracts follow.
+
 ## License
 
 The account and the factory follow `SimpleAccount` and are under the MIT license, as is the verifier (MIT or
